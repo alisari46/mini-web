@@ -12,14 +12,15 @@ html,body{margin:0;padding:0;background:#fff;color:#111;font:11px Arial,sans-ser
 <body><div id="app">
 <header id="title">Mini Web</header>
 <main id="home">
-<form id="form" action="https://lite.duckduckgo.com/lite/" method="get" novalidate>
+<form id="form" action="https://www.frogfind.au/" method="get" novalidate>
 <label for="query">Adres / arama</label>
 <input id="query" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ornek.com" maxlength="2048">
 <button type="submit" class="primary" id="go">Aç / Ara</button>
-<button type="button" id="engine">DuckDuckGo Lite</button>
+<button type="button" id="engine">Mini Arama</button>
 </form><p id="status" role="status">OK: seç / yaz</p>
 </main>
 <main id="options" hidden>
+<button type="button" data-engine="frog">Mini Arama</button>
 <button type="button" data-engine="ddg">DuckDuckGo Lite</button>
 <button type="button" data-engine="google">Google</button>
 <button type="button" data-engine="bing">Bing</button>
@@ -31,9 +32,9 @@ html,body{margin:0;padding:0;background:#fff;color:#111;font:11px Arial,sans-ser
 'use strict';
 const $=id=>document.getElementById(id);
 const query=$('query'),home=$('home'),options=$('options'),status=$('status');
-const engines={ddg:{name:'DuckDuckGo Lite',url:'https://lite.duckduckgo.com/lite/?q='},google:{name:'Google',url:'https://www.google.com/search?q='},bing:{name:'Bing',url:'https://www.bing.com/search?q='}};
-let engine='ddg',menu=false;
-try {let saved=localStorage.getItem('miniweb-engine');if(Object.prototype.hasOwnProperty.call(engines,saved))engine=saved;}catch(e){}
+const engines={frog:{name:'Mini Arama',url:'https://www.frogfind.au/?q='},ddg:{name:'DuckDuckGo Lite',url:'https://lite.duckduckgo.com/lite/?q='},google:{name:'Google',url:'https://www.google.com/search?q='},bing:{name:'Bing',url:'https://www.bing.com/search?q='}};
+let engine='frog',menu=false;
+try {let saved=localStorage.getItem('miniweb-engine-v3');if(Object.prototype.hasOwnProperty.call(engines,saved))engine=saved;}catch(e){}
 $('engine').textContent=engines[engine].name;
 function showMenu(open){menu=open;home.hidden=open;options.hidden=!open;$('title').textContent=open?'Menü':'Mini Web';$('left').textContent=open?'Seç':'Menü';(open?options.querySelector('button'):$('engine')).focus();}
 function destination(raw){
@@ -46,7 +47,7 @@ function destination(raw){
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();try{const url=destination(query.value);if(!url){status.textContent='Adres veya kelime yaz';query.focus();return;}status.textContent='Açılıyor...';window.location.assign(url);}catch(err){status.textContent=err.message||'Geçersiz adres';}});
 $('engine').addEventListener('click',()=>showMenu(true));
-options.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>{engine=b.dataset.engine;try{localStorage.setItem('miniweb-engine',engine);}catch(e){}$('engine').textContent=engines[engine].name;showMenu(false);$('go').focus();}));
+options.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>{engine=b.dataset.engine;try{localStorage.setItem('miniweb-engine-v3',engine);}catch(e){}$('engine').textContent=engines[engine].name;showMenu(false);$('go').focus();}));
 $('clear').addEventListener('click',()=>{query.value='';showMenu(false);status.textContent='OK: seç / yaz';query.focus();});
 query.addEventListener('change',function(){status.textContent='Aşağı, sonra OK';});
 function focusables(){return Array.from((menu?options:home).querySelectorAll('input,button'));}
