@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Mini Web</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101923;color:#f3f6fa;font:12px Arial,sans-serif;overflow:hidden}body{display:flex;justify-content:center}#app{width:100%;max-width:240px;height:100%;display:flex;flex-direction:column;min-width:0;padding:0 4px}header{height:20px;flex:none;display:flex;align-items:center;justify-content:center;background:#20364d;font-weight:bold;font-size:14px}main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:5px 0}form{margin:0}label{display:block;margin:0 0 3px;font-size:11px}input,button{font:inherit;color:inherit;max-width:100%;min-width:0}input{width:100%;height:24px;background:#172534;border:1px solid #718398;border-radius:3px;padding:3px 4px;outline:0}button{width:100%;height:23px;background:#25394e;border:1px solid #60748b;border-radius:3px;padding:2px 3px;margin-top:4px;outline:0}button.primary{background:#165a89}input:focus,button:focus{border-color:#ffe56b;outline:1px solid #ffe56b;outline-offset:-1px}#status{font-size:10px;line-height:12px;margin:4px 0 0;color:#bdc9d5;overflow-wrap:anywhere}footer{flex:none;height:17px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #42566a;font-size:10px}footer span{padding:0 1px}[hidden]{display:none!important}#options button{margin:0 0 4px;text-align:left}#options button:last-child{margin-bottom:0}@media(min-height:200px){header{height:30px}main{padding:8px 0}input,button{height:32px}footer{height:24px}}
+html,body{margin:0;padding:0;background:#fff;color:#111;font:11px Arial,sans-serif}*{box-sizing:border-box}body{overflow-x:hidden}#app{width:100%;max-width:120px;padding:2px;text-align:left}header{font-size:12px;font-weight:bold;line-height:15px;text-align:center;background:#20364d;color:white;margin-bottom:3px}main{margin:0;padding:0}form{margin:0}label{display:block;font-size:10px;line-height:12px;margin-bottom:2px}input,button{display:block;width:100%;min-width:0;max-width:100%;font:inherit;color:#111;border:1px solid #777;border-radius:0;background:#fff;margin:0 0 3px;padding:2px;height:20px}button{background:#eee;white-space:normal;overflow-wrap:break-word}button.primary{background:#165a89;color:#fff}input:focus,button:focus{outline:2px solid #e9a500;outline-offset:-2px}#status{font-size:9px;line-height:11px;margin:1px 0;overflow-wrap:break-word}footer{display:none}[hidden]{display:none!important}
 </style>
 </head>
 <body><div id="app">
 <header id="title">Mini Web</header>
 <main id="home">
-<form id="form" novalidate>
-<label for="query">Adres veya arama</label>
-<input id="query" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ornek.com" maxlength="2048">
+<form id="form" action="https://lite.duckduckgo.com/lite/" method="get" novalidate>
+<label for="query">Adres / arama</label>
+<input id="query" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ornek.com" maxlength="2048">
 <button type="submit" class="primary" id="go">Aç / Ara</button>
 <button type="button" id="engine">DuckDuckGo Lite</button>
 </form><p id="status" role="status">OK: seç / yaz</p>
@@ -48,7 +48,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();try{const url=destina
 $('engine').addEventListener('click',()=>showMenu(true));
 options.querySelectorAll('[data-engine]').forEach(b=>b.addEventListener('click',()=>{engine=b.dataset.engine;try{localStorage.setItem('miniweb-engine',engine);}catch(e){}$('engine').textContent=engines[engine].name;showMenu(false);$('go').focus();}));
 $('clear').addEventListener('click',()=>{query.value='';showMenu(false);status.textContent='OK: seç / yaz';query.focus();});
-query.addEventListener('change',()=>{status.textContent='Aşağı, sonra OK';$('go').focus();});
+query.addEventListener('change',function(){status.textContent='Aşağı, sonra OK';});
 function focusables(){return Array.from((menu?options:home).querySelectorAll('input,button'));}
 function move(step){const items=focusables(),i=items.indexOf(document.activeElement);items[i<0?0:(i+step+items.length)%items.length].focus();}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();move(e.key==='ArrowDown'?1:-1);}else if(e.key==='Escape'||e.key==='SoftLeft'){e.preventDefault();if(menu){document.activeElement.click();}else showMenu(true);}else if(e.key==='SoftRight'){if(menu){e.preventDefault();showMenu(false);}}});
